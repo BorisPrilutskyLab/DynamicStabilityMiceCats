@@ -1,0 +1,4 @@
+*.asv
+*.m~
+Data/Input/*
+!Data/Input/README.txt
