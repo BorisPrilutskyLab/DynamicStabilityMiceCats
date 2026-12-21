@@ -2,3 +2,4 @@
 *.m~
 Data/Input/*
 !Data/Input/README.txt
+!Data/Input/Mice/

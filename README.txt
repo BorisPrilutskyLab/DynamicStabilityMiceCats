@@ -9,19 +9,26 @@ analysed part of a trial.
 1. FOLDERS
 ----------
   README.txt        this file
-  Code\             27 MATLAB files: 3 scripts to run and 24 files they use
-  Data\Input\       raw data, read only (15 files, 2.0 GB). NOT in this repository:
-                    see Data\Input\README.txt for the files to put there
-    New WT mouse data treadmill-perturbations\mat\    mice
-    Cats\                                             cats
+  Code\             28 MATLAB files: 3 scripts to run, 24 files they use, and
+                    MakeReducedMouseInput (makes the mouse input files)
+  Data\Input\       input data, read only
+    Mice\           mice: 6 files, 28 MB - the used trials and variables, taken from the
+                    full recordings by MakeReducedMouseInput
+    Cats\           cats: 9 files, 68 MB. NOT in this repository: see
+                    Data\Input\README.txt for the files to put there
   Data\Output\      tables written by the scripts
   Figures\Mice\     stability plots of the mice (PDF and EPS)
   Figures\Cats\     stability plots of the cats (PDF and EPS)
 
+The full recordings of the mice (6 files, 2.0 GB) are not in this folder and are not
+read by the three scripts. They are needed only to make the files of Mice again: for
+that, put them in Data\Input\New WT mouse data treadmill-perturbations\mat\ and run
+MakeReducedMouseInput.
+
 The scripts contain no drive letter and no fixed path. Each script finds its own folder
 (Code) and takes the folder above it as the base, so the whole folder can be moved,
-renamed or copied to another computer. Only Code and Data\Input are needed: Data\Output
-and Figures are created by the scripts if they are missing.
+renamed or copied to another computer. Only Code, Data\Input\Mice and Data\Input\Cats
+are needed: Data\Output and Figures are created by the scripts if they are missing.
 
 2. HOW TO RUN
 -------------
@@ -41,11 +48,11 @@ doSavePlot = false at the top of the first two scripts.
 3. THE THREE SCRIPTS
 --------------------
 1) GaitEvensTM_Mice7.m - wild-type mice M1-M5, treadmill 0.1 m/s.
-   Reads   Data\Input\New WT mouse data treadmill-perturbations\mat\
+   Reads   Data\Input\Mice\
              CommonData.mat      list of mice, dates, body mass, segment names and lengths
              DataM1D20220422.mat, DataM2D20220419.mat, DataM3D20220420.mat,
              DataM4D20220422.mat, DataM5D20220421.mat
-                                 all trials of one mouse, 500 frames/s, positions in cm:
+                                 the used trials of one mouse, 500 frames/s, positions in cm:
                                  side view - crest, hip, knee, ankle, MTP and toe of the
                                  right hindlimb; view from below - CoM marker and the
                                  four paws
@@ -207,6 +214,15 @@ Used by the cat script only:
 
 Used by UniteToward2Sides3wCats only:
   formatStabTable         formatting of the united tables
+
+Not part of the analysis:
+  MakeReducedMouseInput   (script) makes the files of Data\Input\Mice from the full
+                          recordings (see part 1): for each mouse the trials listed in UsedBlocksMouse
+                          and the variables that GaitEvensTM_Mice7 reads. The files keep
+                          the structure and the frame numbers of the full files, so the
+                          same script reads either. Run it again only if the list of used
+                          trials changes (the list is in both scripts); the trials that
+                          are not in the files can not be chosen with uTrial.
 
 Each script and each function used by both animals starts with a header that says what
 it reads or takes, what it returns, and what it does.

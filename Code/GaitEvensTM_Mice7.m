@@ -1,9 +1,9 @@
 %% GaitEvensTM_Mice7 - dynamic stability of wild-type mice walking on a treadmill at 0.1 m/s
 % Step 1 of 3:  GaitEvensTM_Mice7 -> readCatData18 -> UniteToward2Sides3wCats
 %
-% INPUT, in ..\Data\Input\New WT mouse data treadmill-perturbations\mat\ :
+% INPUT, in ..\Data\Input\Mice\ (reduced files made by MakeReducedMouseInput from the full recordings):
 %   CommonData.mat          sCommon: list of mice, dates, body mass (g), segment names and lengths (cm)
-%   Data<Mouse>D<Date>.mat  sMouseDate: all trials of one mouse, 500 frames/s, positions in cm:
+%   Data<Mouse>D<Date>.mat  sMouseDate: the used trials of one mouse, 500 frames/s, positions in cm:
 %                           side view ('Saggital') - crest, hip, knee, ankle, MTP and toe of the right
 %                                                    hindlimb; x - fore-aft, y - vertical
 %                           view from below ('Under') - CoM marker and the four paws;
@@ -127,7 +127,7 @@ TRHVert = cell2table(cell(0,length(TRHVars)),'VariableNames',TRHVars);  % right 
 
 %% Trials and ranges used
 Condition = 'Wild';
-path =  strcat(workFolder,'New WT mouse data treadmill-perturbations\mat\');
+path =  strcat(workFolder,'Mice\'); % reduced files, made by MakeReducedMouseInput
 % Paper1: Fig7 plots are saved to Paper1\Figures\Mice\ (the plots of 'PlotLimbs', if on, to its subfolder Limbs_<speed>)
 pathFigures = strcat(paper1Folder,'Figures\Mice\');
 
@@ -179,7 +179,7 @@ for MouseID = xMouse%1:length(sCommon.Mouses)
     Segments4LegLength = {'Thigh','Shank','Paw','Toe'};
     LegLength_mm = 10*sum(SegmentsLengths(ismember(SegmentsNames,Segments4LegLength))); % cm-> mm
 
-    % ---- data of the mouse: all its trials are in one file
+    % ---- data of the mouse: its used trials are in one file
     iDate = 1; % there is one date for each mouse
     Date = sCommon.Dates{MouseID,iDate};
 
