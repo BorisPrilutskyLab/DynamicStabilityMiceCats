@@ -14,8 +14,7 @@ analysed part of a trial.
   Data\Input\       input data, read only
     Mice\           mice: 6 files, 28 MB - the used trials and variables, taken from the
                     full recordings by MakeReducedMouseInput
-    Cats\           cats: 9 files, 68 MB. NOT in this repository: see
-                    Data\Input\README.txt for the files to put there
+    Cats\           cats: 9 files, 68 MB
   Data\Output\      tables written by the scripts
   Figures\Mice\     stability plots of the mice (PDF and EPS)
   Figures\Cats\     stability plots of the cats (PDF and EPS)
